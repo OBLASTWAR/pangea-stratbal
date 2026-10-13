@@ -12,8 +12,22 @@ if a player doesn't already have it.
 Download `FishMapScript-v<version>.zip` from the latest
 [release](https://github.com/OBLASTWAR/pangea-stratbal/releases/latest) and
 unzip it into `Sid Meier's Civilization V/Assets/Maps/`, replacing any older
-`Fish Map Script` folder. The version you have is in the name of the
-`.modinfo` file inside (`VFishMapScriptv1.0.modinfo` = v1.0).
+`Fish Map Script` folder. You should end up with exactly:
+
+```
+Sid Meier's Civilization V/Assets/Maps/Fish Map Script/VanillaPangaea.lua
+Sid Meier's Civilization V/Assets/Maps/Fish Map Script/VFishMapScriptv<version>.modinfo
+...
+```
+
+The folder name has **no version** in it, unlike the `KEK Mod v<version>` DLC
+folder. Don't rename it, and don't leave it nested inside a
+`FishMapScript-v<version>` folder (Windows **Extract All** adds one by
+default). Multiplayer matches the map by its full path, so any other folder
+name gives that player a red map in the lobby. Keep only one copy.
+
+The version you have is in the name of the `.modinfo` file inside
+(`VFishMapScriptv1.0.modinfo` = v1.0).
 
 ## Releasing
 
