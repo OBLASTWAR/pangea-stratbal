@@ -9972,6 +9972,35 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 	-- Activate for debug only
 	self:PrintFinalResourceTotalsToLog()
 	--
+	self:RecordRegionalLuxuries()
+end
+------------------------------------------------------------------------------
+function AssignStartingPlots:RecordRegionalLuxuries()
+	-- KEK Mod: keep each major civ's regional luxury (the type this script
+	-- assigned to its region, not the extra luxury that may land at its start)
+	-- in the player's script data as "KEKLUX:RESOURCE_X". It is saved with the
+	-- game; the KEK Mod DLL reports it to GDR. Harmless without KEK Mod.
+	-- Matched by start plot, since team games may swap civs between regions.
+	local iNumStarts = table.maxn(self.startingPlots);
+	for _, player_ID in ipairs(self.player_ID_list) do
+		local player = Players[player_ID];
+		local start_plot = player and player:GetStartingPlot();
+		if start_plot then
+			local x, y = start_plot:GetX(), start_plot:GetY();
+			for region_number = 1, iNumStarts do
+				local start = self.startingPlots[region_number];
+				if start and start[1] == x and start[2] == y then
+					local res_ID = self.region_luxury_assignment[region_number];
+					local res_info = res_ID and GameInfo.Resources[res_ID];
+					if res_info then
+						player:SetScriptData("KEKLUX:" .. res_info.Type);
+						print("KEK regional luxury: player", player_ID, "region", region_number, res_info.Type);
+					end
+					break
+				end
+			end
+		end
+	end
 end
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
