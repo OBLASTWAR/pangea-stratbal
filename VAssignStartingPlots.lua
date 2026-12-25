@@ -105,6 +105,7 @@ function AssignStartingPlots.Create()
 		BalanceAndAssign = AssignStartingPlots.BalanceAndAssign,
 		PlaceNaturalWonders = AssignStartingPlots.PlaceNaturalWonders,
 		PlaceResourcesAndCityStates = AssignStartingPlots.PlaceResourcesAndCityStates,
+		RecordRegionalLuxuries = AssignStartingPlots.RecordRegionalLuxuries,
 		
 		-- Generate Regions member methods
 		MeasureStartPlacementFertilityOfPlot = AssignStartingPlots.MeasureStartPlacementFertilityOfPlot,
