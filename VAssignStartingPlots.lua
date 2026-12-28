@@ -134,6 +134,7 @@ function AssignStartingPlots.Create()
 		AttemptToPlaceSmallStrategicAtPlot = AssignStartingPlots.AttemptToPlaceSmallStrategicAtPlot,
 		FindFallbackForUnmatchedRegionPriority = AssignStartingPlots.FindFallbackForUnmatchedRegionPriority,
 		AddStrategicBalanceResources = AssignStartingPlots.AddStrategicBalanceResources,
+		AddUraniumNearStart = AssignStartingPlots.AddUraniumNearStart,
 		AttemptToPlaceStoneAtGrassPlot = AssignStartingPlots.AttemptToPlaceStoneAtGrassPlot,
 		NormalizeStartLocation = AssignStartingPlots.NormalizeStartLocation,
 		NormalizeTeamLocations = AssignStartingPlots.NormalizeTeamLocations,
@@ -1477,6 +1478,10 @@ function AssignStartingPlots:GenerateRegions(args)
 	local iW, iH = Map.GetGridSize();
 	self.method = args.method or self.method; -- Continental method is default.
 	self.resource_setting = args.resources or 2; -- Each map script has to pass in parameter for Resource setting chosen by user.
+	-- 4 = Legendary Start, 5 = Strategic Balance, 6 = both, 7 = both plus Uranium near every start.
+	self.legendary_start = self.resource_setting == 4 or self.resource_setting == 6 or self.resource_setting == 7;
+	self.strategic_balance = self.resource_setting == 5 or self.resource_setting == 6 or self.resource_setting == 7;
+	self.start_uranium = self.resource_setting == 7;
 
 	-- Determine number of civilizations and city states present in this game.
 	self.iNumCivs, self.iNumCityStates, self.player_ID_list, self.bTeamGame, self.teams_with_major_civs, self.number_civs_per_team = GetPlayerAndTeamInfo()
@@ -3815,6 +3820,29 @@ function AssignStartingPlots:AddStrategicBalanceResources(region_number)
 	--END MODIFICATION
 end
 ------------------------------------------------------------------------------
+function AssignStartingPlots:AddUraniumNearStart(region_number)
+	-- Two tiles with 1 Uranium each, 4 to 6 tiles from the start (as in Lekmap).
+	local iW, iH = Map.GetGridSize();
+	local x = self.startingPlots[region_number][1];
+	local y = self.startingPlots[region_number][2];
+	local uran_list = {};
+	for dy = -6, 6 do
+		for dx = -6, 6 do
+			local plot = Map.PlotXYWithRangeCheck(x, y, dx, dy, 6);
+			if plot ~= nil and plot:GetPlotType() == PlotTypes.PLOT_LAND
+			  and Map.PlotDistance(x, y, plot:GetX(), plot:GetY()) >= 4 then
+				local featureType = plot:GetFeatureType();
+				if featureType ~= FeatureTypes.FEATURE_FLOOD_PLAINS and featureType ~= FeatureTypes.FEATURE_OASIS then
+					table.insert(uran_list, plot:GetY() * iW + plot:GetX() + 1);
+				end
+			end
+		end
+	end
+	if table.maxn(uran_list) > 0 then
+		self:PlaceSpecificNumberOfResources(self.uranium_ID, 1, 2, 1, 1, 0, 0, GetShuffledCopyOfTable(uran_list));
+	end
+end
+------------------------------------------------------------------------------
 function AssignStartingPlots:AttemptToPlaceStoneAtGrassPlot(x, y)
 	-- Function modified May 2011 to boost production at heavy grass starts. - BT
 	-- Now placing Stone instead of Cows. Returns true if Stone is placed.
@@ -4219,8 +4247,11 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 	end
 	
 	-- Add mandatory Iron, Horse, Oil to every start if Strategic Balance option is enabled.
-	if self.resource_setting == 5 then
+	if self.strategic_balance then
 		self:AddStrategicBalanceResources(region_number)
+		if self.start_uranium then
+			self:AddUraniumNearStart(region_number)
+		end
 	end
 	
 	-- If early hammers will be too short, attempt to add a small Horse or Iron to second ring.
@@ -4276,7 +4307,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 	end
 	
 	-- Check for Legendary Start resource option.
-	if self.resource_setting == 4 then
+	if self.legendary_start then
 		iNumFoodBonusNeeded = iNumFoodBonusNeeded + 2;
 	end
 	
@@ -4370,7 +4401,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 		local allow_oasis = true; -- Permanent flag. (We don't want to place more than one Oasis per location).
 		local placedOasis; -- Records returning result from each attempt.
 		while iNumFoodBonusNeeded > 0 do
-			if ((innerPlaced < 2 and innerCanHaveBonus > 0) or (self.resource_setting == 4 and innerPlaced < 3 and innerCanHaveBonus > 0))
+			if ((innerPlaced < 2 and innerCanHaveBonus > 0) or (self.legendary_start and innerPlaced < 3 and innerCanHaveBonus > 0))
 			  and tried_all_first_ring == false then
 				-- Add bonus to inner ring.
 				for attempt = 1, 6 do
@@ -4392,7 +4423,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 					end
 				end
 
-			elseif ((innerPlaced + outerPlaced < 5 and outerCanHaveBonus > 0) or (self.resource_setting == 4 and innerPlaced + outerPlaced < 4 and outerCanHaveBonus > 0))
+			elseif ((innerPlaced + outerPlaced < 5 and outerCanHaveBonus > 0) or (self.legendary_start and innerPlaced + outerPlaced < 4 and outerCanHaveBonus > 0))
 			  and tried_all_second_ring == false then
 				-- Add bonus to second ring.
 				for attempt = 1, 12 do
@@ -8596,7 +8627,7 @@ function AssignStartingPlots:PlaceLuxuries()
 		print("-"); print("Attempting to place Luxury#", this_region_luxury, "at start plot", x, y, "in Region#", region_number);
 		-- Determine number to place at the start location
 		local iNumToPlace = 1;
-		if self.resource_setting == 4 then -- Legendary Start
+		if self.legendary_start then -- Legendary Start
 			iNumToPlace = 2;
 		end
 		if self.regionData[region_number][8] < 2.5 then -- Low fertility per region rectangle plot, add a lux.
@@ -8925,7 +8956,7 @@ function AssignStartingPlots:PlaceLuxuries()
 				end
 			end
 			-- Check to see if any Special Case luxuries are eligible. Disallow if Strategic Balance resource setting.
-			if self.resource_setting ~= 5 then
+			if not self.strategic_balance then
 				for loop, res_ID in ipairs(self.resourceIDs_assigned_to_special_case) do
 					if allowed_luxuries[res_ID] == true then
 						print("- Found eligible luxury type:", res_ID);

@@ -22,6 +22,11 @@
 #     ("VFishMapScriptv1.1.modinfo" -> v1.1) and compares it with the
 #     release tag, so the two MUST match or players see UPDATE forever. A new
 #     version therefore renames the .modinfo (git mv) and commits that first.
+#   * The map itself is VanillaPangaea_v<version>.lua. Multiplayer matches a
+#     map by its full path, so a player with another version gets a red map in
+#     the lobby instead of a different map (every PC generates its own) and a
+#     desync. kek-mod's lobby (tmp/ui/MPGameDefaults.lua) finds any
+#     VanillaPangaea*.lua in the folder, so it needs no change per version.
 #   * Files ship with CRLF line endings (the repo stores LF). That reproduces
 #     the copy the community already has byte for byte.
 #   * Zip paths use "/" (the original v1.0 zip used "\", a Windows
@@ -70,6 +75,10 @@ git fetch -q origin
 
 MODINFO_CUR="$(git ls-files 'VFishMapScriptv*.modinfo')"
 [ "$(echo "$MODINFO_CUR" | grep -c .)" = 1 ] || die "Expected exactly one VFishMapScriptv*.modinfo, found: $MODINFO_CUR"
+
+MAP_NEW="VanillaPangaea_v$VER.lua"
+MAP_CUR="$(git ls-files 'VanillaPangaea*.lua')"
+[ "$(echo "$MAP_CUR" | grep -c .)" = 1 ] || die "Expected exactly one VanillaPangaea*.lua, found: $MAP_CUR"
 
 TAG_EXISTS=0
 git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1 && TAG_EXISTS=1
@@ -164,6 +173,14 @@ if [ "$MODINFO_CUR" != "$MODINFO_NEW" ]; then
     step "Renaming $MODINFO_CUR -> $MODINFO_NEW"
     git mv "$MODINFO_CUR" "$MODINFO_NEW"
 fi
+if [ "$MAP_CUR" != "$MAP_NEW" ]; then
+    step "Renaming $MAP_CUR -> $MAP_NEW"
+    git mv "$MAP_CUR" "$MAP_NEW"
+    sed -i "s/$MAP_CUR/$MAP_NEW/g" "$MODINFO_NEW"
+fi
+sed -i -E "s/(Name = \"Vanilla Pangaea v)[0-9.]+\"/\1$VER\"/" "$MAP_NEW"
+grep -q "Name = \"Vanilla Pangaea v$VER\"" "$MAP_NEW" || die "$MAP_NEW doesn't show v$VER as its name."
+git add -- "$MODINFO_NEW" "$MAP_NEW"
 step "Building $ASSET (refreshing the .modinfo md5s)"
 python3 -I "$WORK/pack.py" "$WORK/$ASSET" 1 "$FOLDER"
 git add -A -- '*.modinfo'
@@ -182,7 +199,7 @@ kek-mod's installer installs and updates this for you. To install by hand:
 
 1. Download **$ASSET** below (not "Source code").
 2. It holds one folder, \`$FOLDER\`. Put that folder in \`Sid Meier's Civilization V/Assets/Maps/\`, so you end up with:
-   \`Assets/Maps/$FOLDER/VanillaPangaea.lua\`
+   \`Assets/Maps/$FOLDER/$MAP_NEW\`
 3. Windows **Extract All** adds an extra \`${ASSET%.zip}\` folder by default -- in its dialog, set the destination to the \`Maps\` folder itself, or move \`$FOLDER\` out afterwards. Any other folder name or nesting gives a red map in the multiplayer lobby.
 4. Delete any older \`$FOLDER\` folder first; keep only one copy.
 EOF

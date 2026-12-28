@@ -62,7 +62,7 @@ function GetCoreMapOptions()
 			"TXT_KEY_MAP_OPTION_FIVE_BILLION_YEARS",
 			"TXT_KEY_MAP_OPTION_RANDOM",
 		},
-		DefaultValue = 2,
+		DefaultValue = 1,
 		SortPriority = -99,
 	};
 	local temperature = {
@@ -95,7 +95,7 @@ function GetCoreMapOptions()
 			"TXT_KEY_MAP_OPTION_HIGH",
 			"TXT_KEY_MAP_OPTION_RANDOM",
 		},
-		DefaultValue = 2,
+		DefaultValue = 1,
 		SortPriority = -96,
 	};
 	local resources = {
@@ -106,9 +106,12 @@ function GetCoreMapOptions()
 			"TXT_KEY_MAP_OPTION_ABUNDANT",
 			"TXT_KEY_MAP_OPTION_LEGENDARY_START",
 			"TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE",
+			-- Both at once (6), and with Uranium near every start (7).
+			"{TXT_KEY_MAP_OPTION_LEGENDARY_START} + {TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE}",
+			"{TXT_KEY_MAP_OPTION_LEGENDARY_START} + {TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE} + {TXT_KEY_RESOURCE_URANIUM}",
 			"TXT_KEY_MAP_OPTION_RANDOM",
 		},
-		DefaultValue = 2,
+		DefaultValue = 5,
 		SortPriority = -95,
 	};
 	return world_age, temperature, rainfall, sea_level, resources

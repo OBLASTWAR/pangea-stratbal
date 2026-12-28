@@ -26,11 +26,11 @@
     <File md5="5bfd1c58544451e3a2b278cb85096f2e" import="1">VFractalWorld.lua</File>
     <File md5="3a94a5cf422ea987f968c1314088baec" import="1">VMapGenerator.lua</File>
     <File md5="af997e7eea6f0bf723b11360f4e9b69d" import="1">VMapmakerUtilities.lua</File>
-    <File md5="824e1739875880e195d4721c4ef15c6b" import="1">VanillaPangaea.lua</File>
+    <File md5="824e1739875880e195d4721c4ef15c6b" import="1">VanillaPangaea_v1.1.lua</File>
     <File md5="2f1d9c81c57f93f00f60cec975ed4ff0" import="1">VTerrainGenerator.lua</File>
   </Files>
   <EntryPoints>
-    <EntryPoint type="MapScript" file="VanillaPangaea.lua">
+    <EntryPoint type="MapScript" file="VanillaPangaea_v1.1.lua">
       <Name>HellBlazers Map Script</Name>
       <Description>A map script containing different map types selectable from the map set up screen.</Description>
     </EntryPoint>

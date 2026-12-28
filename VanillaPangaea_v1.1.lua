@@ -16,7 +16,7 @@ include("VTerrainGenerator");
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
-		Name = "Vanilla Pangaea v1.0",
+		Name = "Vanilla Pangaea v1.1",
 		Description = "A version of Pangaea with coal and aluminum guaranteed.",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
@@ -419,7 +419,7 @@ end
 function StartPlotSystem()
 	-- Get Resources setting input by user.
 	local res = Map.GetCustomOption(5)
-	if res == 6 then
+	if res == 8 then
 		res = 1 + Map.Rand(3, "Random Resources Option - Lua");
 	end
 
