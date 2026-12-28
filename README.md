@@ -12,8 +12,8 @@ if a player doesn't already have it.
 | Setting | Every start gets |
 |---|---|
 | Strategic Balance (default) | iron, horses, oil, 7 coal and 3 aluminum within 3 tiles |
-| Legendary Start + Strategic Balance | the same, plus more food and an extra luxury |
-| Legendary Start + Strategic Balance + Uranium | the same, plus two tiles with 1 uranium each, 4 to 6 tiles away |
+| Legendary + Strategic Balance | the same, plus more food and an extra luxury |
+| Legendary + Strat. Balance + Uranium | the same, plus two tiles with 1 uranium each, 4 to 6 tiles away |
 
 World Age defaults to 3 Billion Years and Sea Level to Low.
 

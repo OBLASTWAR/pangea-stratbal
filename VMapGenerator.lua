@@ -107,8 +107,8 @@ function GetCoreMapOptions()
 			"TXT_KEY_MAP_OPTION_LEGENDARY_START",
 			"TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE",
 			-- Both at once (6), and with Uranium near every start (7).
-			"{TXT_KEY_MAP_OPTION_LEGENDARY_START} + {TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE}",
-			"{TXT_KEY_MAP_OPTION_LEGENDARY_START} + {TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE} + {TXT_KEY_RESOURCE_URANIUM}",
+			"Legendary + Strategic Balance",
+			"Legendary + Strat. Balance + Uranium",
 			"TXT_KEY_MAP_OPTION_RANDOM",
 		},
 		DefaultValue = 5,
