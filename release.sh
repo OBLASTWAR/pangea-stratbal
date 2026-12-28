@@ -175,6 +175,18 @@ step "Tagging $TAG and pushing"
 git tag -a "$TAG" -m "$TAG"
 git push -q origin "$BRANCH" "refs/tags/$TAG"
 step "Publishing the release"
-[ -n "$NOTES" ] || NOTES="Fish Map Script $TAG. Unzip into Sid Meier's Civilization V/Assets/Maps/, or let kek-mod's installer do it."
+notes() { cat <<EOF
+Fish Map Script $TAG -- Pangea with strategic balance (7 coal, 3 aluminum), by Fish.
+
+kek-mod's installer installs and updates this for you. To install by hand:
+
+1. Download **$ASSET** below (not "Source code").
+2. It holds one folder, \`$FOLDER\`. Put that folder in \`Sid Meier's Civilization V/Assets/Maps/\`, so you end up with:
+   \`Assets/Maps/$FOLDER/VanillaPangaea.lua\`
+3. Windows **Extract All** adds an extra \`${ASSET%.zip}\` folder by default -- in its dialog, set the destination to the \`Maps\` folder itself, or move \`$FOLDER\` out afterwards. Any other folder name or nesting gives a red map in the multiplayer lobby.
+4. Delete any older \`$FOLDER\` folder first; keep only one copy.
+EOF
+}
+[ -n "$NOTES" ] || NOTES="$(notes)"
 gh release create "$TAG" "$WORK/$ASSET" -R "$REPO" --title "$TAG" --notes "$NOTES"
 step "Done: https://github.com/$REPO/releases/tag/$TAG"
