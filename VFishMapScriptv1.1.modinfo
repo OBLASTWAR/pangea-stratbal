@@ -21,12 +21,12 @@
   <References />
   <Blocks />
   <Files>
-    <File md5="d02796be4c1bfd7bc8cfb1e116d783a7" import="1">VAssignStartingPlots.lua</File>
+    <File md5="bb8a32f006e6065abda41a59db563342" import="1">VAssignStartingPlots.lua</File>
     <File md5="120aed80a2e5b1e9d7ea51ddb82dd1d2" import="1">VFeatureGenerator.lua</File>
     <File md5="5bfd1c58544451e3a2b278cb85096f2e" import="1">VFractalWorld.lua</File>
-    <File md5="3a94a5cf422ea987f968c1314088baec" import="1">VMapGenerator.lua</File>
+    <File md5="2b1b47599fac6ad6a440edad60c8bbfc" import="1">VMapGenerator.lua</File>
     <File md5="af997e7eea6f0bf723b11360f4e9b69d" import="1">VMapmakerUtilities.lua</File>
-    <File md5="824e1739875880e195d4721c4ef15c6b" import="1">VanillaPangaea_v1.1.lua</File>
+    <File md5="62512e35957d34ccc8d59e2c13c7410f" import="1">VanillaPangaea_v1.1.lua</File>
     <File md5="2f1d9c81c57f93f00f60cec975ed4ff0" import="1">VTerrainGenerator.lua</File>
   </Files>
   <EntryPoints>
